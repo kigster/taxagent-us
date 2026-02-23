@@ -1,26 +1,223 @@
 @import "tailwindcss";
 
+/* ── Font Faces ── */
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-ExtraBold.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("/fonts/Montserrat-Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PhonkSans";
+  src: url("/fonts/PhonkSans-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PhonkSans";
+  src: url("/fonts/PhonkSans-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PhonkSans";
+  src: url("/fonts/PhonkSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PhonkSans";
+  src: url("/fonts/PhonkSans-Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Theme: Design-matched palette ── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-brand-black: #111111;
+  --color-brand-dark: #1c1c1c;
+  --color-brand-mid: #2e2e2e;
+  --color-brand-slate: #3a3a3a;
+  --color-brand-card: #262626;
+  --color-brand-green: #5bba47;
+  --color-brand-green-light: #6ed35a;
+  --color-brand-green-dark: #4a9e38;
+  --color-brand-green-glow: rgba(91, 186, 71, 0.35);
+  --color-brand-gray: #a0a0a0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Montserrat", sans-serif;
+  --font-display: "Montserrat", sans-serif;
+  --color-brand-black: var(--color-brand-black);
+  --color-brand-dark: var(--color-brand-dark);
+  --color-brand-mid: var(--color-brand-mid);
+  --color-brand-slate: var(--color-brand-slate);
+  --color-brand-card: var(--color-brand-card);
+  --color-brand-green: var(--color-brand-green);
+  --color-brand-green-light: var(--color-brand-green-light);
+  --color-brand-green-dark: var(--color-brand-green-dark);
+  --color-brand-gray: var(--color-brand-gray);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-brand-black);
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+}
+
+
+/* ══════════ DIAGONAL SECTION CUTS ══════════ */
+
+/* Angled top edge: use on a section to clip its top diagonally */
+.clip-diagonal-top {
+  clip-path: polygon(0 40px, 100% 0, 100% 100%, 0 100%);
+  margin-top: -40px;
+  padding-top: calc(40px + 4rem);
+}
+
+.clip-diagonal-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%);
+}
+
+.clip-diagonal-both {
+  clip-path: polygon(0 40px, 100% 0, 100% calc(100% - 40px), 0 100%);
+  margin-top: -40px;
+  padding-top: calc(40px + 4rem);
+}
+
+@media (min-width: 768px) {
+  .clip-diagonal-top {
+    clip-path: polygon(0 80px, 100% 0, 100% 100%, 0 100%);
+    margin-top: -80px;
+    padding-top: calc(80px + 5rem);
+  }
+  .clip-diagonal-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 80px), 0 100%);
+  }
+  .clip-diagonal-both {
+    clip-path: polygon(0 80px, 100% 0, 100% calc(100% - 80px), 0 100%);
+    margin-top: -80px;
+    padding-top: calc(80px + 5rem);
+  }
+}
+
+/* ══════════ ANIMATIONS ══════════ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes triangleFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-16px) rotate(3deg); }
+}
+@keyframes chevronPulse {
+  0%, 100% { opacity: 0.25; }
+  50%      { opacity: 0.5; }
+}
+@keyframes scanLine {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease-out both;
+}
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out both;
+}
+.animate-slide-in-left {
+  animation: slideInLeft 0.7s ease-out both;
+}
+.animate-slide-in-right {
+  animation: slideInRight 0.7s ease-out both;
+}
+.animate-triangle-float {
+  animation: triangleFloat 6s ease-in-out infinite;
+}
+.animate-chevron-pulse {
+  animation: chevronPulse 4s ease-in-out infinite;
+}
+
+/* stagger children */
+.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+
+/* ══════════ CARD HOVER: angular cut corners ══════════ */
+.card-angular {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  transition: clip-path 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+.card-angular:hover {
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+  box-shadow: 0 0 40px rgba(91, 186, 71, 0.12);
+  transform: translateY(-3px);
 }
